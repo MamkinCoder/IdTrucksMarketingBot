@@ -1,0 +1,14 @@
+[Unit]
+Description=Bun webhook listener
+After=network.target
+
+[Service]
+User=yarobala
+Group=yarobala
+WorkingDirectory=/opt/webhook
+ExecStart=/home/yarobala/.bun/bin/bun /opt/webhook/index.ts
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
